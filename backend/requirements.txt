@@ -1,0 +1,109 @@
+# ===================================================================
+# SOP Chatbot - PDF Extraction Dependencies
+# Install dengan: pip install -r requirements.txt
+# ===================================================================
+
+# ===================================================================
+# CORE DEPENDENCIES - PDF Extraction
+# ===================================================================
+
+# PDF Processing (CRITICAL - ganti pypdf dengan PyMuPDF untuk ekstraksi lengkap)
+PyMuPDF==1.23.8          # fitz - untuk ekstrak PDF dengan tabel
+# pypdf==4.0.1           # JANGAN pakai ini, kurang bagus untuk tabel
+
+# Embeddings & ML (Local, CPU-friendly)
+sentence-transformers==2.3.1
+torch==2.2.2+cpu ; platform_system == "Linux"             # CPU version, cukup untuk embeddings (flexible version)
+transformers==4.37.2
+
+# Supabase Client (FIXED VERSION - Compatible)
+supabase==2.3.4
+postgrest==0.13.2
+storage3==0.7.4
+gotrue==2.4.2
+realtime==1.0.5
+
+# HTTP Client (Compatible version)
+httpx==0.25.2
+
+# Utilities
+python-dotenv==1.0.0
+loguru==0.7.2            # Logging yang bagus
+tabulate==0.9.0          # Untuk format tabel
+
+# Data Processing
+numpy>=1.26.0
+
+# ===================================================================
+# OPTIONAL - Advanced Table Extraction (jika perlu lebih akurat)
+# ===================================================================
+
+# Uncomment jika mau ekstraksi tabel lebih advanced:
+# camelot-py[cv]==0.11.0    # Advanced table extraction
+# pdfplumber==0.10.3        # Alternative PDF parser
+
+# ===================================================================
+# FULL BACKEND DEPENDENCIES (jika mau jalankan backend juga)
+# ===================================================================
+
+# FastAPI and Server
+fastapi==0.108.0
+uvicorn[standard]==0.25.0
+python-multipart==0.0.6
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# LangChain and LLM
+langchain==0.1.4
+langchain-community==0.0.16
+
+# Groq API
+langchain-groq
+groq==0.4.2
+
+# Document Processing (additional)
+python-docx==1.1.0       # Untuk DOCX (optional)
+openpyxl==3.1.2          # Untuk Excel (optional)
+
+# Utilities
+tenacity==8.2.3
+tiktoken==0.5.2
+
+# CORS
+python-jose[cryptography]==3.3.0
+
+# Testing
+pytest==8.0.0
+pytest-asyncio==0.23.3
+
+# ===================================================================
+# INSTALLATION NOTES
+# ===================================================================
+#
+# QUICK INSTALL (hanya ekstraksi PDF):
+#   pip install PyMuPDF sentence-transformers supabase python-dotenv loguru
+#
+# FULL INSTALL (semua dependencies):
+#   pip install -r requirements.txt
+#
+# For Apple Silicon (M1/M2):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#
+# Troubleshooting:
+#   - Error "fitz not found" → pip install PyMuPDF
+#   - Error downloading model → Check internet connection
+#   - Error "supabase proxy" → pip install httpx==0.25.2
+#
+# ===================================================================
+# PACKAGE SIZE WARNING
+# ===================================================================
+#
+# Total download size: ~2-3 GB
+# Breakdown:
+#   - PyTorch: ~800 MB
+#   - sentence-transformers: ~500 MB (includes model)
+#   - Other packages: ~200 MB
+#
+# First run will also download embedding model (~90 MB)
+#
+# ===================================================================
